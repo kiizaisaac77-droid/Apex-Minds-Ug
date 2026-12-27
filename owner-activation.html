@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Owner activation (private)</title>
+<body style="font:16px system-ui;max-width:460px;margin:30px auto;padding:0 16px">
+<h2>Activation codes</h2><p><b>Private. Never send this file to anyone.</b> Confirm the money arrived before making a code.</p>
+<form id="f"><p>Username<br><input name="u" required></p><p>School name<br><input name="s" required></p><p>Transaction ID<br><input name="r" required></p><button>Make code</button></form>
+<textarea id="o" rows="4" style="width:100%" readonly></textarea>
+<script>
+const K={"kty": "EC", "crv": "P-256", "x": "0fAQqedy6OPKKv7W5olZIglKY0BX8BaJwV9zkfCwZFw", "y": "kXlaOdzH2Tr_ujCqGKSApntM8gKOWOBWWs-54ice6JU", "d": "H6uVUKKX_7Bwzl7GB_NQI9AFfLBo24Hw8tuTcX7QT14"};
+f.onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));
+const key=await crypto.subtle.importKey('jwk',K,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+const sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode([v.u.trim().toLowerCase(),v.s.trim().toLowerCase(),v.r.trim().toUpperCase()].join('|')));
+o.value=btoa(String.fromCharCode(...new Uint8Array(sig)))};
+</script>
