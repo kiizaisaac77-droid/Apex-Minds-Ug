@@ -1,0 +1,7 @@
+{
+  "name": "apex-minds-ug",
+  "compatibility_date": "2025-04-15",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "apexminds", "database_id": "0", "migrations_dir": "migrations" }
+  ]
+}
